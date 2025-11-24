@@ -1,0 +1,166 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --very-dark-magenta: hsl(300, 43%, 22%);
+    --soft-pink: hsl(333, 80%, 67%);
+    --dark-grayish-magenta: hsl(303, 10%, 53%);
+    --light-grayish-magenta: hsl(300, 24%, 96%);
+    --white: hsl(0, 0%, 100%);
+}
+
+
+html { height: 100%; }
+body {
+    font-family: 'League Spartan', sans-serif;
+    background: var(--white);
+    padding: 60px;
+    color: var(--very-dark-magenta);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+.top-pattern-bg,
+.bottom-pattern-bg {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+.top-pattern-bg    { top: 0; left: 0; width: 40%; }
+.bottom-pattern-bg { bottom: 0; right: 0; width: 60%; }
+
+.container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 0;
+}
+
+.left { width: 45%; }
+
+.left h1 {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.left p {
+    font-size: 16px;
+    color: var(--dark-grayish-magenta);
+    line-height: 1.5;
+}
+
+.right {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.item {
+    background: var(--light-grayish-magenta);
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--very-dark-magenta);
+    width: 80%;
+    flex-wrap: nowrap;           
+    white-space: nowrap;        
+}
+
+.stars {
+    display: flex;               
+    gap: 4px;
+    flex-shrink: 0;            
+}
+
+.stars img { width: 16px; }
+
+.item:nth-child(2) { margin-left: 40px; }
+.item:nth-child(3) { margin-left: 80px; }
+
+.bottom-section { margin-top: 40px; }
+
+.grid {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.card {
+    background: var(--very-dark-magenta);
+    color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.person img { width: 40px; border-radius: 50%; }
+
+.name h3 { font-size: 16px; font-weight: 700; }
+.verified { font-size: 14px; color: var(--soft-pink); }
+.quote { font-size: 15px; line-height: 1.5; }
+
+.card:nth-child(2) { margin-top: 20px; }
+.card:nth-child(3) { margin-top: 40px; }
+
+@media (max-width: 950px) {
+    .top-section { flex-direction: column; align-items: center; text-align: center; }
+    .left, .right { width: 100%; }
+    .right { margin-top: 30px; }
+    .item { 
+        width: 100%; 
+        max-width: 450px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 700px) {
+    body { padding: 20px; }
+    .left h1 { font-size: 30px; }
+    .grid { flex-direction: column; align-items: center; }
+    .card { 
+        width: 100%; 
+        max-width: 400px;
+        margin-top: 0 !important;
+    }
+    .card:nth-child(2) { margin-top: 15px; }
+    .card:nth-child(3) { margin-top: 30px; }
+}
